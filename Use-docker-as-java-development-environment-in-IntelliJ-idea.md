@@ -35,7 +35,7 @@ In case you have Docker in remote machine, follow these step to set up in Intell
 
 ***
 
-Config "-agentlib:jdwp=transport=dt_socket,address=8000,suspend=n,server=y" using for debugging mode, you can remove it if don't want to debug
+Config "-agentlib:jdwp=transport=dt_socket,address=8000,suspend=n,server=y" using for debugging mode, enable port 8000 as remote port.
 
 * Create docker-compose.yml:
 
@@ -58,8 +58,9 @@ Config "-agentlib:jdwp=transport=dt_socket,address=8000,suspend=n,server=y" usin
 ***
 
 * Right click on Docker select Deploy, have 3 ways to deploy with docker : Dockerfile, Docker Image, Docker-compose. In this guide I will use docker-compose to deploy spring boot application into docker.
-
+![deploy with docker](https://github.com/pham-brian/images/blob/master/run%20docker%20compose.png)
 * In `Create Deployment Configuration` dialog, select your docker server & docker-compose file and `Run`
+![](https://github.com/pham-brian/images/blob/master/run%20docker%20compose2.png)
 * Spring Boot Application will be started on port 8081, verify in http://localhost:8081
 
 ### Debug app with Remote mode
@@ -67,3 +68,4 @@ With configuration in dockerfile, docker remote is enabled in port 8000. Now we 
 * Open Run/Debug Configurations and add new `Remote` configurations
 * Change host and port for remote ex: host: localhost - port: 8000
 * Run debug
+![debug with docker](https://github.com/pham-brian/images/blob/master/run%20debug.png)
