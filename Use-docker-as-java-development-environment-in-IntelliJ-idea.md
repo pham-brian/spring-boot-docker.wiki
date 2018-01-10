@@ -10,3 +10,51 @@ To set up Docker as Java development environment in IntelliJ, follow these steps
 In case you have Docker in your local, follow these step to set up in IntelliJ IDEA
 * Open the Settings / Preferences dialog (e.g. Ctrl+Alt+S) and go to `Build, Execution, Deployment` tab
 * Create new Docker connection with TCP socket point to your docker local "tcp://localhost:2375"
+
+![Docker connection](https://github.com/pham-brian/images/blob/master/set%20up%20docker%20connection.png)
+
+### Set up with remote docker 
+In case you have Docker in remote machine, follow these step to set up in IntelliJ IDEA
+* Open the Settings / Preferences dialog (e.g. Ctrl+Alt+S) and go to `Build, Execution, Deployment` tab
+* Create new Docker connection with TCP socket point to your docker local "tcp://localhost:2375"
+
+### Run/Deploy Spring boot application in docker
+Create new Dockerfile:
+
+***
+
+`FROM java:8-jre`
+
+`MAINTAINER java_docker`
+
+`ADD ./target/your_app.jar /app/`
+
+`EXPOSE 8080`
+
+`ENTRYPOINT ["java","-agentlib:jdwp=transport=dt_socket,address=8000,suspend=n,server=y", "-Xmx200m", "-jar", "/app/your_app.jar"]`
+
+***
+
+Config "-agentlib:jdwp=transport=dt_socket,address=8000,suspend=n,server=y" using for debugging mode, you can remove it if don't want to debug
+
+Create docker-compose.yml:
+
+***
+
+`version: '3.1'`
+
+`services:`
+
+  `java:`
+
+    build: .
+
+    ports:
+
+      - "8081:8081"
+
+      - "8000:8000"
+
+***
+
+Right click on Docker select Deploy, have 3 ways to deploy with docker : Dockerfile, Docker Image, Docker-compose. In this guide I will use docker-compose to deploy spring boot application into docker
